@@ -11,23 +11,23 @@ export default function Education() {
     {
       id: 1,
       title: "BSc (Hons) in Computing",
-      institution: "Coventry University & NIBM",
+      institution: "Coventry University | NIBM",
       year: "2025",
-      desc: "Completed degree program focusing on software engineering principles, full-stack development methodologies, and advanced computing research.",
+      desc: "Completed degree program focusing on Machine Learning, Data Science, Computer vision,full-stack development methodologies, and advanced computing research.",
     },
     {
       id: 2,
       title: "Higher National Diploma in Software Engineering",
-      institution: "Coventry University & NIBM",
+      institution: " NIBM",
       year: "2023",
-      desc: "Completed degree program focusing on software engineering principles, full-stack development methodologies, and advanced computing research.",
+      desc: "Completed Higher National Diploma program focusing on software engineering principles, full-stack development methodologies, and advanced Final Project.",
     },
     {
       id: 3,
       title: "Diploma in Software Engineering",
-      institution: "Coventry University & NIBM",
+      institution: "NIBM",
       year: "2021",
-      desc: "Completed degree program focusing on software engineering principles, full-stack development methodologies, and advanced computing research.",
+      desc: "Completed Diploma program focusing on software engineering principles, full-stack development methodologies, and final project.",
     }
   ];
 
@@ -35,25 +35,19 @@ export default function Education() {
   const experienceData = [
     {
       id: 1,
-      title: "Digital Content Creator",
-      institution: "YouTube",
+      title: "Freelancer - Machine Learning & Data Science",
+      institution: "",
       year: "Now",
-      desc: "Managing content platforms focused on data-driven infographics. Handling channel branding, metadata SEO, and video content strategy.",
+      desc: "Machine Learning & Data Science Freelancer specializing in predictive analytics, AI model development, data visualization, and intelligent solutions that turn data into actionable insights.",
     },
     {
       id: 2,
-      title: "Mathematics Tutor",
-      institution: "Independent",
-      year: "2026",
-      desc: "Providing professional educational services and structured tutoring for primary and secondary school students with a focus on core concepts.",
+      title: "Instutor",
+      institution: "NIBM",
+      year: "2024",
+      desc: "Delivered engaging lectures and hands-on training in Machine Learning, Data Science, and Python while mentoring students through practical projects and real-world applications.",
     },
-    {
-      id: 3,
-      title: "Full-Stack Analyst",
-      institution: "Freelance",
-      year: "2025",
-      desc: "Built full-stack applications using Next.js, React, and Laravel. Conducted spatial mapping and regression analysis using R and GIS.",
-    }
+    
   ];
 
   const currentData = activeTab === "education" ? educationData : experienceData;

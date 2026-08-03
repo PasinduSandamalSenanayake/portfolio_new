@@ -13,38 +13,35 @@ export default function Projects() {
   const projectsList = [
     {
       id: "01",
-      category: "Web",
-      title: "Algorithm-Based Web Game",
-      tech: "Next.js, React, Tailwind CSS, Python",
-      image: "/project-1.png", 
+      category: "Mobile App",
+      title: "Volley Ball Team Management App",
+      tech: "Flutter, Dart, Firebase, Firestore, Provider",
+      image: "/12.png", 
+      // Note: No link provided here, so the button will hide
     },
     {
       id: "02",
-      category: "Analytics",
-      title: "Tourism Sector Spatial Mapping",
-      tech: "R, RStudio, GIS, Multiple Linear Regression",
-      image: "/project-2.png",
+      category: "Web",
+      title: "Promodoor.live",
+      tech: "Next.js,Tailwind CSS, Firebase, Firestore",
+      image: "/13.png", 
+      link: "https://promodoor.live" // <-- ADDED OPTIONAL LINK
     },
     {
       id: "03",
-      category: "Web",
-      title: "Full-Stack Task Management",
-      tech: "Laravel, React, MySQL, REST APIs",
-      image: "/project-3.png",
+      category: "Mobile App",
+      title: "Paddy Guard - Paddy Disease Detection App",
+      tech: "Flutter, Dart, TensorFlow Lite, Firebase, Firestore",
+      image: "/14.png", 
+      // link: "https://promodoor.live" // <-- ADDED OPTIONAL LINK
     },
     {
       id: "04",
-      category: "Design",
-      title: "Interactive Data Visualizations",
-      tech: "JavaScript, D3.js, Figma, CSS Animations",
-      image: "/project-4.png",
-    },
-    {
-      id: "05",
-      category: "Design",
-      title: "Advanced Dashboard UI",
-      tech: "React, Tailwind, Framer Motion",
-      image: "/project-5.png",
+      category: "Web",
+      title: "Movie Recommendation System using ML",
+      tech: "streamlit, Python, Pandas, Scikit-learn, Matplotlib, NLP",
+      image: "/movie.png", 
+      // link: "https://promodoor.live" // <-- ADDED OPTIONAL LINK
     },
   ];
 
@@ -115,7 +112,7 @@ export default function Projects() {
         </h2>
       </div>
 
-      {/* Horizontal Scrolling Container - Removed PX padding here so cards bleed to the screen edge! */}
+      {/* Horizontal Scrolling Container */}
       <div 
         ref={scrollRef}
         onMouseDown={handleMouseDown}
@@ -128,15 +125,12 @@ export default function Projects() {
         }`}
       >
         
-        {/* LEFT INVISIBLE SPACER: 
-            Matches the px-12/32/40 alignment minus the gap space, 
-            pushing the first card to the exact starting line of your header. */}
+        {/* LEFT INVISIBLE SPACER */}
         <div className="shrink-0 w-6 md:w-[104px] lg:w-[136px] snap-center aria-hidden='true'"></div>
 
         {projectsList.map((project, index) => (
           
           <div 
-            // Using index as the key guarantees it will NEVER throw a duplicate ID error
             key={`project-${index}`}
             className="relative select-none shrink-0 w-[85vw] max-w-[320px] md:max-w-[360px] h-[480px] bg-[#0c0c0e] rounded-[2rem] p-8 flex flex-col justify-between snap-center border border-white/5 overflow-hidden group"
           >
@@ -156,9 +150,31 @@ export default function Projects() {
               </div>
 
               <div className="flex-1">
-                <h3 className="text-2xl font-bold text-white mb-6 leading-tight pr-4">
-                  {project.title}
-                </h3>
+                {/* --- UPDATED TITLE AREA --- */}
+                <div className="flex items-start justify-between gap-3 mb-6 pr-2">
+                  <h3 className="text-2xl font-bold text-white leading-tight">
+                    {project.title}
+                  </h3>
+                  
+                  {/* Conditional Live Link Button */}
+                  {project.link && (
+                    <a 
+                      href={project.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      title="Visit Live Site"
+                      // pointer-events-auto allows this to be clicked despite the parent container!
+                      className="pointer-events-auto shrink-0 flex items-center justify-center p-2 rounded-full bg-white/5 hover:bg-blue-500 text-white/70 hover:text-white border border-white/10 hover:border-transparent transition-all duration-300"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                      </svg>
+                    </a>
+                  )}
+                </div>
+                {/* --------------------------- */}
                 
                 <p className="text-xs text-gray-500 mb-1">Technologies used</p>
                 <p className="text-sm text-gray-300 leading-relaxed pr-2 line-clamp-2">
@@ -184,7 +200,7 @@ export default function Projects() {
           </div>
         ))}
 
-        {/* RIGHT INVISIBLE SPACER: Ensures the final card can be scrolled to the center of the screen */}
+        {/* RIGHT INVISIBLE SPACER */}
         <div className="shrink-0 w-6 md:w-[104px] lg:w-[136px] snap-center aria-hidden='true'"></div>
       </div>
 

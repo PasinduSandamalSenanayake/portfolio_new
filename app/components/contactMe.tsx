@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export default function ContactMe() {
   const [copied, setCopied] = useState(false);
-  const myEmail = "contact@sandamal.com"; // Replace with your actual email
+  const myEmail = "sandamalsenanayake9@gmail.com"; // Replace with your actual email
 
   // Function to handle copying the email to the clipboard
   const handleCopyEmail = () => {
@@ -89,10 +89,10 @@ export default function ContactMe() {
         <div className="flex flex-col items-center">
           <h3 className="text-blue-500 text-lg font-semibold mb-4 text-center md:text-left">Social Media</h3>
           <div className="flex flex-col items-start gap-1">
-            <SocialLink href="#" text="LinkedIn" />
-            <SocialLink href="#" text="GitHub" />
-            <SocialLink href="#" text="Dribbble" />
-            <SocialLink href="#" text="GitLab" />
+            <SocialLink href="https://www.linkedin.com/in/sandamal-senanayake-41b153287/" text="LinkedIn" />
+            <SocialLink href="https://github.com/PasinduSandamalSenanayake" text="GitHub" />
+            {/* <SocialLink href="#" text="Dribbble" />
+            <SocialLink href="#" text="GitLab" /> */}
           </div>
         </div>
 
