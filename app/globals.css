@@ -17,10 +17,10 @@
   --color-text: #f3f3f3;
   --color-soft: #b9b9b9;
 
-  /* The "Execute workflow" button */
-  --color-run: #ff6d1a;
-  --color-run-light: #ff9152;
-  --color-run-ink: #1d0c02;
+  /* Accent: buttons, links and the portrait node */
+  --color-run: #35b96b;
+  --color-run-light: #72dc9b;
+  --color-run-ink: #04160b;
 }
 
 @layer base {
