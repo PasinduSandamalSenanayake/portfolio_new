@@ -22,7 +22,7 @@ export const person = {
 };
 
 export const thesis = {
-  title: "Paddy disease detection from leaf photos",
+  title: "Paddy disease detection measured from the leaf image quality",
   summary:
     "My undergraduate thesis. A farmer photographs a leaf, and a CNN names the disease. I also built a preprocessing pipeline for the leaf images and measured their quality.",
   results: [
