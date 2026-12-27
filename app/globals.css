@@ -1,26 +1,258 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-text);
+  --font-display: var(--font-title);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* The n8n editor: canvas, side panels, nodes and wires. Canvas is the exact
+     background of email-routing.webp, so that image sits on the page without an edge. */
+  --color-canvas: #171717;
+  --color-panel: #202020;
+  --color-node: #2d2d2d;
+  --color-edge: #484848;
+  --color-wire: #6b6b6b;
+
+  --color-text: #f3f3f3;
+  --color-soft: #b9b9b9;
+
+  /* The "Execute workflow" button */
+  --color-run: #ff6d1a;
+  --color-run-light: #ff9152;
+  --color-run-ink: #1d0c02;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 4rem; /* the sticky header */
+    background: var(--color-canvas);
+  }
+
+  /* Hold the page still while the CV is open */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    color: var(--color-text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-run-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-run);
+    color: var(--color-run-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+
+  /* The dotted editor background */
+  .canvas {
+    background: radial-gradient(#303030 1px, transparent 1.2px) 50% 0 / 20px 20px var(--color-canvas);
+  }
+
+  .section-title {
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  .button-run {
+    background: var(--color-run);
+    color: var(--color-run-ink);
+  }
+
+  .button-run:hover {
+    background: var(--color-run-light);
+  }
+
+  .button-plain {
+    border-color: var(--color-wire);
+    background: var(--color-node);
+  }
+
+  .button-plain:hover {
+    border-color: var(--color-text);
+  }
+
+  .text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-run);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* ------------------------------------------------------------ nodes and wires */
+
+  .node {
+    display: grid;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--color-edge);
+    border-radius: 0.625rem;
+    background: var(--color-node);
+    transition: border-color 150ms;
+  }
+
+  .node svg {
+    width: 2.125rem;
+  }
+
+  a:hover > .node {
+    border-color: var(--color-run);
+  }
+
+  .port {
+    position: absolute;
+    width: 0.875rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-wire);
+    border-radius: 50%;
+    background: var(--color-canvas);
+  }
+
+  .wires {
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-wire);
+    stroke-width: 2;
+  }
+
+  .wires path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Data moving along the hero wires */
+  .wires .pulse {
+    display: none;
+    stroke: var(--color-run);
+    stroke-dasharray: 14 226;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wires .pulse {
+      display: inline;
+      animation: flow 3.2s linear infinite;
+    }
+  }
+
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 240;
+    }
+  }
+
+  /* Thesis steps: a chain that runs down on phones and across on desktops */
+  .chain > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .chain > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .chain > li:not(:last-child)::before {
+    position: absolute;
+    top: 4.5rem;
+    bottom: 0;
+    left: calc(2.25rem - 1px);
+    width: 2px;
+    background: var(--color-wire);
+    content: "";
+  }
+
+  @media (min-width: 64rem) {
+    .chain {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .chain > li {
+      display: block;
+      padding: 0 2rem 0 0;
+    }
+
+    .chain > li:not(:last-child)::before {
+      top: calc(2.25rem - 1px);
+      right: 0;
+      bottom: auto;
+      left: 4.5rem;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  /* ------------------------------------------------------------ CV dialog */
+
+  .cv-dialog {
+    width: min(100% - 2rem, 60rem);
+    height: min(100% - 2rem, 72rem);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    border: 1px solid var(--color-edge);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .cv-dialog::backdrop {
+    background: rgb(0 0 0 / 0.72);
+  }
 }
